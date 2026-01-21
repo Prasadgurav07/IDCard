@@ -1,0 +1,51 @@
+﻿@model List<Student>
+<h4 class="card-title float-start">List</h4>
+<a asp-action="Create" class="btn float-end bg-dark text-white mb-1">Add Student</a>
+
+<table class="table table-bordered ">
+
+    <thead class="table-light fw-bold">
+        <tr>
+            <td>Name</td>
+            <td>Age</td>
+            <td>Type</td>
+            <td>Action</td>
+            <td>Upload</td>
+            <td>Image</td>
+        </tr>
+    </thead>
+    @foreach (var s in Model)
+    {
+        <tr>
+            <td>@s.Name</td>
+            <td>@s.Age</td>
+            
+            <td>
+                <span class="@(s.Type ? "bg-success text-white bordered p-1 rounded" : "bg-danger text-white bordered p-1 rounded")">
+                    @(s.Type ? "Employee" : "Student")
+                </span>
+            </td>
+
+           
+
+            <td>
+                <a asp-action="Edit" class="btn bg-info text-white" asp-route-id="@s.Id">Edit</a> |
+                <a asp-action="Delete" class="bg-danger btn text-white" asp-route-id="@s.Id">Delete</a>
+            </td>
+            <td class="in">
+                <form asp-action="Upload" asp-route-id="@s.Id" method="post" enctype="multipart/form-data">
+                    <input type="file" name="file" required />
+                    <button type="submit" class="btn text-white bg-success">Upload</button>
+                </form>
+            </td>
+            <td>
+                <img src="@s.ImagePath"
+                     width="80"
+                     height="80"
+                     style="object-fit: cover;" />
+            </td>
+
+
+        </tr>   
+    }
+</table>

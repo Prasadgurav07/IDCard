@@ -1,0 +1,11 @@
+﻿@model Student
+
+<form asp-action="Create" method="post">
+    <input asp-for="Name" placeholder="Name" />
+    <input asp-for="Age" placeholder="Age" />
+    <button type="submit">Save</button>
+</form>
+<form asp-action="UploadExcel" method="post" enctype="multipart/form-data">
+    <input type="file" name="file" required />
+    <button type="submit">Upload Excel</button>
+</form>

@@ -1,0 +1,8 @@
+﻿@model Student
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+    <input asp-for="Name" />
+    <input asp-for="Age" />
+    <button type="submit">Update</button>
+</form>
